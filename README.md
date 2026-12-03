@@ -1,4 +1,4 @@
-# orca-beads
+# Beads Side Panel
 
 An [Orca](https://github.com/stablyai/orca) plugin for [beads](https://github.com/steveyegge/beads) (`bd`) task tracking:
 
@@ -6,7 +6,7 @@ An [Orca](https://github.com/stablyai/orca) plugin for [beads](https://github.co
 - **Start**: one click on a task claims it and creates an Orca worktree named after it, with an agent already working on it. The task's card then links to that worktree.
 - **Commands**: `Beads: Show Panel` and `Beads: Show Ready Work` (a notification with your top ready tasks).
 
-<img width="380" alt="The Beads panel in Orca's sidebar: Ready tasks with coloured priority tags" src="docs/panel.png" />
+<img alt="Beads Side Panel: the Ready and In progress tabs, with tasks linked to their worktrees" src="images/cover.png" />
 
 ## Requirements
 
@@ -16,12 +16,12 @@ An [Orca](https://github.com/stablyai/orca) plugin for [beads](https://github.co
 
 ## Install
 
-Open [Beads on the Orca plugin directory](https://www.onorca.dev/plugins/awallsr/orca-beads) and click **Open in Orca**, then **Install**.
+Open [Beads Side Panel on the Orca plugin directory](https://orca.dev/plugins/awallsr/orca-beads) and click **Open in Orca**, then **Install**.
 
 Or by hand, either way:
 
-- From the community catalog: in Orca, open **Settings → Plugins**, add the community catalog once with **Add marketplace** (URL `https://github.com/stablyai/orca-community-plugins.git`, ref `main`), search for **Beads** and choose **Install**.
-- From this repository: in **Settings → Plugins**, choose **Add plugin → From a Git URL…**, paste `https://github.com/awallsr/orca-beads#v0.2.1` and choose **Install**. The `#v0.2.1` pins a release tag.
+- From the community catalog: in Orca, open **Settings → Plugins**, add the community catalog once with **Add marketplace** (URL `https://github.com/stablyai/orca-community-plugins.git`, ref `main`), search for **Beads Side Panel** and choose **Install**.
+- From this repository: in **Settings → Plugins**, choose **Add plugin → From a Git URL…**, paste `https://github.com/awallsr/orca-beads#v0.3.0` and choose **Install**. The `#v0.3.0` pins a release tag.
 
 Orca asks you to approve what Beads can do: show notifications, read the focused worktree's name, branch and terminals (to show its project), and keep its own storage and settings. It runs `bd` and the `orca` CLI on your machine with your access, like any full-access plugin. Updates install by themselves, and Orca asks again only if one wants more access.
 
@@ -29,7 +29,7 @@ Then open the **Beads** panel in the right sidebar and focus a worktree of a bea
 
 ### Develop
 
-Clone the repo, then add the folder under **Development** in **Settings → Plugins** and click **Review & enable**. Orca reloads the panel and worker when you save a file. `orca plugin test .` runs `src/panel.test.tsx`, and `orca plugin check .` renders the panel in each scenario of `src/panel.check.ts`: `live` with the real worker, `sample` with made-up tasks. The screenshot above is `orca plugin shot . --scenario sample --theme dark --width 380 --out docs/panel.png`, with Orca's window minimized.
+Clone the repo, then add the folder under **Development** in **Settings → Plugins** and click **Review & enable**. Orca reloads the panel and worker when you save a file. `orca plugin test .` runs `src/panel.test.tsx`, and `orca plugin check .` renders the panel in each scenario of `src/panel.check.ts`: `live` with the real worker, `sample` with made-up tasks. The directory's images in `images/` show the `sample` and `in-progress` scenarios, shot with `orca plugin shot . --scenario <name> --theme <dark|light> --width 380` (with Orca's window minimized) and laid out at 1600×1000 beside a caption.
 
 ## How it works
 

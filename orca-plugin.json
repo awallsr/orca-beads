@@ -1,11 +1,18 @@
 {
   "manifestVersion": 2,
   "id": "beads",
-  "publisher": "awallsr",
-  "name": "Beads",
-  "version": "0.2.1",
+  "name": "Beads Side Panel",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Beads task tracking in Orca's sidebar: browse, create, claim, close and start tasks in their own worktrees.",
+  "icon": "images/icon.png",
+  "cover": { "path": "images/cover.png", "alt": "The panel's Ready and In progress tabs, with tasks linked to their worktrees" },
+  "screenshots": [
+    { "path": "images/ready-dark.png", "theme": "dark", "caption": "Your board, beside your code", "alt": "The Ready tab: tasks with priority, type and status tags" },
+    { "path": "images/ready-light.png", "theme": "light", "caption": "Your board, beside your code", "alt": "The Ready tab: tasks with priority, type and status tags" },
+    { "path": "images/progress-dark.png", "theme": "dark", "caption": "From task to agent in one click", "alt": "The In progress tab: each task links to the worktree its agent works in" },
+    { "path": "images/progress-light.png", "theme": "light", "caption": "From task to agent in one click", "alt": "The In progress tab: each task links to the worktree its agent works in" }
+  ],
   "engines": { "orca": ">=1.4.247" },
   "execution": "trusted-worker",
   "pluginApi": 1,
