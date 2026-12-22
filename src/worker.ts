@@ -77,14 +77,17 @@ export default function activate(orca: OrcaWorkerApi): void {
   }
   const changed = (project: string) => orca.panels.post('issues.changed', { project })
 
-  async function addProject(dir: string, name?: string) {
+  async function addProject(folder: string, given?: string) {
+    const dir = folder.trim()
+    if (!dir) throw new Error('Paste a folder inside the beads project')
     // `bd where` walks up to the .beads directory, so any folder inside the project works.
-    const where = await bd(dir.trim(), ['where'])
+    const where = await bd(dir, ['where'])
     const all = await projects()
-    name = name?.trim() || where.prefix
-    if (all[name!]) throw new Error(`A project named "${name}" already exists`)
-    await orca.storage.set('projects', { ...all, [name!]: dirname(where.path) })
-    return { name: name! }
+    const name: string = given?.trim() || where.prefix
+    if (all[name]) throw new Error(`A project named "${name}" already exists`)
+    await orca.storage.set('projects', { ...all, [name]: dirname(where.path) })
+    orca.panels.post('projects.changed', {})
+    return { name }
   }
 
   // `--worktree active` resolves from cwd, and this worker runs outside any worktree, so find the
@@ -101,6 +104,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   orca.panels.handle('projects.remove', async ({ name }) => {
     const { [name]: _, ...rest } = await projects()
     await orca.storage.set('projects', rest)
+    orca.panels.post('projects.changed', {})
     return { ok: true as const }
   })
 

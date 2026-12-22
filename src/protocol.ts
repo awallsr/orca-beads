@@ -41,5 +41,7 @@ declare module 'orca' {
   interface PluginPanelEvents {
     /** Posted after a change, so every open panel reloads. */
     'issues.changed': { project: string }
+    /** Posted after a project is added or removed, so every open panel's list follows. */
+    'projects.changed': Record<string, never>
   }
 }
