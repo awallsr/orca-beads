@@ -25,7 +25,7 @@ const WRITES = new Set(['create', 'update', 'close', 'reopen'])
 
 async function bd(dir: string, args: string[]): Promise<any> {
   try {
-    const { stdout } = await run('bd', ['-C', expand(dir), ...args, '--json'], { env: { ...process.env, PATH }, maxBuffer: 64 << 20 })
+    const { stdout } = await run('bd', [...args, '--json'], { cwd: expand(dir), env: { ...process.env, PATH }, maxBuffer: 64 << 20 })
     return stdout.trim() ? JSON.parse(stdout) : null
   } catch (e: any) {
     throw new Error((e.stderr || e.message).trim())
